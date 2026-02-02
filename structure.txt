@@ -1,6 +1,14 @@
-office_transfer_python/
-├─ server.py         # Python signaling server
-├─ client/
-│  ├─ index.html     # Frontend
-│  ├─ style.css
-│  └─ main.js
+LanBridge/
+├─ server.py           # Python signaling server
+├─ requirements.txt    # Python deps (aiohttp, python-socketio)
+├─ README.md           # Project docs
+├─ image/
+│  └─ ChatGPT Image Feb 2, 2026, 04_19_51 PM.png  # Logo
+├─ client/             # Web frontend
+│  ├─ index.html       # UI (rooms, video, chat, files)
+│  ├─ style.css        # Styling
+│  └─ main.js          # WebRTC + Socket.IO + data channel
+└─ extension/          # Chrome extension
+   ├─ manifest.json
+   ├─ popup.html
+   └─ popup.js

@@ -1,7 +1,7 @@
-## OfficeMesh RTC
+## LanBridge
 
-A lightweight office chat, video, and file‑sharing tool built on WebRTC.  
-Media and files flow **peer‑to‑peer** between browsers; the Python backend is used only for signaling.
+LanBridge — talk and transfer in one place.  
+A lightweight office chat, video, and file‑sharing tool built on WebRTC. Media and files flow **peer‑to‑peer** between browsers; the Python backend is used only for signaling.
 
 ### Features
 
@@ -53,20 +53,19 @@ If the port is already in use, stop the existing process (or change the port in 
 
 ### Running the web client
 
-Serve the `client/` folder over HTTP (so other PCs can load it):
+Serve the project root (so the client and logo image are both available):
 
 ```bash
-cd client
 python -m http.server 8000
 ```
 
 The client will then be available at:
 
-- `http://<SERVER_LAN_IP>:8000/`
+- `http://<SERVER_LAN_IP>:8000/client/`
 
 In this setup, the server PC’s Wi‑Fi IPv4 is `192.168.2.93`, so:
 
-- `http://192.168.2.93:8000/`
+- `http://192.168.2.93:8000/client/`
 
 Make sure **`main.js`** uses the same signaling URL, e.g.:
 

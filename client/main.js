@@ -5,10 +5,14 @@
 // - Establishes a WebRTC peer connection (1:1)
 // - Uses a single RTCDataChannel for text chat and file chunks
 
-// IMPORTANT: use the server machine's LAN IP so that
-// other PCs on the same Wi‑Fi can reach the signaling server.
-// Here the server's Wi‑Fi IPv4 is 192.168.2.93 (see `ipconfig`).
-const socket = io("http://192.168.2.93:5000", {
+// IMPORTANT: previously this used a hard-coded LAN IP.
+// Now we derive the signaling host from the page URL so it works
+// with any LAN IP and with the Chrome extension.
+const SIGNALING_PORT = 5000;
+const signalingHost = window.location.hostname || "192.168.2.93";
+const signalingUrl = `http://${signalingHost}:${SIGNALING_PORT}`;
+
+const socket = io(signalingUrl, {
   transports: ["websocket", "polling"],
 });
 
@@ -31,6 +35,20 @@ const fileInput = document.getElementById("file-input");
 const sendFileBtn = document.getElementById("send-file-btn");
 const fileStatus = document.getElementById("file-status");
 const receivedFiles = document.getElementById("received-files");
+
+// Prefill room and name from URL parameters (used by the Chrome extension)
+window.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(window.location.search);
+  const roomFromUrl = params.get("room");
+  const nameFromUrl = params.get("name");
+
+  if (roomFromUrl) {
+    roomInput.value = roomFromUrl;
+  }
+  if (nameFromUrl) {
+    nameInput.value = nameFromUrl;
+  }
+});
 
 // WebRTC state
 let roomId = null;

@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "LanBridge",
+  "description": "LanBridge — talk and transfer in one place, straight from your browser toolbar.",
+  "version": "0.1.0",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LanBridge"
+  },
+  "permissions": ["storage", "tabs"]
+}
