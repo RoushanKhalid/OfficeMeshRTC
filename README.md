@@ -18,22 +18,8 @@ A lightning-fast, peer-to-peer chat and video calling system designed for local 
 
 ## 🏗️ How it Works
 
-LanLink is built for privacy and speed. Instead of a central server on the internet, it uses a **direct connection** between your browsers.
+<img width="500" height="1000" alt="image" src="https://github.com/user-attachments/assets/86e800d2-78cd-440c-b562-d239865d2f38" />
 
-```mermaid
-sequenceDiagram
-    participant A as User A
-    participant B as User B
-    
-    Note over A,B: 1. Discovery
-    A->>B: Scans LAN & finds User B's local server
-    
-    Note over A,B: 2. Signaling
-    A->>B: Exchange "Handshake" data
-    
-    Note over A,B: 3. Direct Connection
-    A<-->>B: Secure WebRTC P2P (Chat & Video)
-```
 
 ### The Three Pillars
 
